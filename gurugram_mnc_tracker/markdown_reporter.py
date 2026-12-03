@@ -1,6 +1,6 @@
 """
-Generates the live root README.md on GitHub so the user can regularly open the repo,
-check which Gurugram MNCs are actively hiring in the last 48 hours, and click to apply.
+Generates the live root README.md on GitHub tailored for Junior Data Analyst & Analyst
+roles in Gurugram (matched to Haradev Dagur's resume).
 """
 
 from __future__ import annotations
@@ -8,7 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Iterable
 
-from ats_clients import CompanyQueryResult
+from ats_clients import AnalystJobPosting, CompanyQueryResult
 
 
 def _sort_key(res: CompanyQueryResult) -> tuple[int, int, str]:
@@ -27,37 +27,43 @@ def write_live_readme(
     active = [r for r in numeric if r.open_roles_48h > 0]
     total_roles = sum(r.open_roles_48h for r in numeric)
 
+    all_jobs: list[AnalystJobPosting] = []
+    for r in sorted_results:
+        all_jobs.extend(r.job_postings)
+    all_jobs.sort(key=lambda j: (-j.match_pct, j.company_name.lower(), j.job_title.lower()))
+
     lines: list[str] = [
-        "# Gurugram MNC Live Hiring Tracker (Last 48 Hours)",
+        "# Gurugram MNC Junior Data Analyst & Analyst Live Tracker (Last 48 Hours)",
         "",
-        "Automated pipeline tracking **125+ Multinational Corporations (MNCs)** across Gurugram's major business hubs "
-        "(DLF Cyber City, Udyog Vihar, Golf Course Road, Golf Course Extension Road, Sohna Road, Sector 44, Candor TechSpace, and Aerocity / NH-48 Corridor).",
+        "Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analyst** roles "
+        "across **128 MNCs** in Gurugram, scored against **Haradev Dagur's Resume** "
+        "(`SQL`, `Python`, `Power BI`, `DAX`, `Looker Studio`, `Tableau`, `Excel`, `BigQuery`, `ETL`, `GA4`).",
         "",
         f"> **Last Updated:** `{run_timestamp_ist}` | **MNCs Tracked:** `{len(sorted_results)}` | "
-        f"**Actively Hiring (48h):** `{len(active)}` | **Total Open Roles (48h):** `{total_roles}`",
+        f"**MNCs Hiring Junior Analysts (48h):** `{len(active)}` | **Total Junior Analyst Roles (48h):** `{total_roles}`",
         "",
         "📥 **[Download Full Formatted Excel Workbook (`Gurugram_MNC_Live_Hiring.xlsx`)](./gurugram_mnc_tracker/Gurugram_MNC_Live_Hiring.xlsx)**",
         "",
         "---",
         "",
-        "## Actively Hiring MNCs (Posted in Last 48 Hours)",
+        "## 🎯 Top Matching Junior Analyst Openings (Apply Directly)",
         "",
     ]
 
-    if active:
+    if all_jobs:
         lines.extend(
             [
-                "| # | Company | Sector | Gurugram Hub | Open Roles (48h) | Source | Apply |",
+                "| # | Company | Job Title | Hub | Resume Match | Experience Fit | Apply |",
                 "|---:|---|---|---|---:|---|---|",
             ]
         )
-        for idx, r in enumerate(active, start=1):
+        for idx, j in enumerate(all_jobs[:60], start=1):
             lines.append(
-                f"| {idx} | **{r.company_name}** | {r.sector} | {r.hub} | **{r.open_roles_48h}** | "
-                f"{r.data_source} | [Apply / View Jobs]({r.careers_url}) |"
+                f"| {idx} | **{j.company_name}** | {j.job_title} | {j.hub} | "
+                f"**{j.match_pct}%** | {j.experience_fit} | [Apply ↗]({j.apply_url}) |"
             )
     else:
-        lines.append("_No active 48-hour openings detected in this run. Check the full directory below or re-run the workflow._")
+        lines.append("_No junior Analyst openings detected in the last 48 hours. Check the full directory below or re-run the workflow._")
 
     lines.extend(
         [
@@ -67,7 +73,7 @@ def write_live_readme(
             "<details>",
             f"<summary><strong>Full Gurugram MNC Directory ({len(sorted_results)} Companies)</strong></summary>",
             "",
-            "| Company | Sector | Hub | Roles (48h) | Source | Direct Link |",
+            "| Company | Sector | Hub | Analyst Roles (48h) | Source | Direct Link |",
             "|---|---|---|---:|---|---|",
         ]
     )
@@ -85,13 +91,12 @@ def write_live_readme(
             "",
             "---",
             "",
-            "## How It Works",
-            "- **GitHub Actions Schedule:** Runs automatically twice daily (08:00 AM IST & 08:00 PM IST) and can be triggered manually via **Actions -> Update Gurugram MNC Hiring -> Run workflow**.",
-            "- **Local Run:**",
-            "  ```bash",
-            "  cd gurugram_mnc_tracker",
-            "  python fetch_gurugram_mnc_jobs.py",
-            "  ```",
+            "## Run Locally (Streamlit UI & Scraper)",
+            "```bash",
+            "cd gurugram_mnc_tracker",
+            "python fetch_gurugram_mnc_jobs.py",
+            "streamlit run streamlit_app.py",
+            "```",
             "",
         ]
     )
