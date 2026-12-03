@@ -1,7 +1,7 @@
 """
 Excel Deliverable Generator for Gurugram Junior Data Analyst & Analyst Tracker.
 Creates Gurugram_MNC_Live_Hiring.xlsx with:
-- Sheet 1: Analyst_Job_Openings (individual junior analyst roles + resume match %)
+- Sheet 1: Analyst_Job_Openings (individual junior analyst roles + Days Ago + Posted Window)
 - Sheet 2: Live_MNC_Hiring_Data (company-level summary across 128 Gurugram MNCs)
 - Sheet 3: Summary_Metrics
 """
@@ -38,7 +38,8 @@ THIN_BORDER = Border(
 
 def _sort_key(res: CompanyQueryResult) -> tuple[int, int, int, str]:
     if isinstance(res.open_roles_48h, int):
-        return (0, -res.open_roles_48h, -(res.best_match_pct or 0), res.company_name.lower())
+        r35 = res.open_roles_3_5d if isinstance(res.open_roles_3_5d, int) else 0
+        return (0, -(res.open_roles_48h + r35), -(res.best_match_pct or 0), res.company_name.lower())
     return (1, 0, 0, res.company_name.lower())
 
 
@@ -73,7 +74,7 @@ def export_to_excel(
     all_postings: list[AnalystJobPosting] = []
     for r in sorted_results:
         all_postings.extend(r.job_postings)
-    all_postings.sort(key=lambda p: (-p.match_pct, p.company_name.lower(), p.job_title.lower()))
+    all_postings.sort(key=lambda p: (p.days_ago, -p.match_pct, p.company_name.lower()))
 
     wb = Workbook()
 
@@ -84,6 +85,8 @@ def export_to_excel(
         "Company Name",
         "Job Title",
         "Gurugram Office Hub",
+        "Days Ago",
+        "Posted Window",
         "Resume Match %",
         "Experience Fit",
         "Matched Resume Skills",
@@ -101,6 +104,8 @@ def export_to_excel(
                 job.company_name,
                 job.job_title,
                 job.hub,
+                job.days_ago,
+                job.posted_window,
                 job.match_pct,
                 job.experience_fit,
                 skills_str,
@@ -115,27 +120,28 @@ def export_to_excel(
             cell.border = THIN_BORDER
             cell.alignment = Alignment(vertical="center")
 
-        link_cell = ws_jobs.cell(row=row_idx, column=7)
+        link_cell = ws_jobs.cell(row=row_idx, column=9)
         link_cell.hyperlink = job.apply_url
         link_cell.font = LINK_FONT
 
         ws_jobs.cell(row=row_idx, column=4).alignment = Alignment(horizontal="center", vertical="center")
-        ws_jobs.cell(row=row_idx, column=9).alignment = Alignment(horizontal="center", vertical="center")
+        ws_jobs.cell(row=row_idx, column=6).alignment = Alignment(horizontal="center", vertical="center")
+        ws_jobs.cell(row=row_idx, column=11).alignment = Alignment(horizontal="center", vertical="center")
 
     max_job_row = max(2, len(all_postings) + 1)
     ws_jobs.freeze_panes = "A2"
-    ws_jobs.auto_filter.ref = f"A1:I{max_job_row}"
+    ws_jobs.auto_filter.ref = f"A1:K{max_job_row}"
     if all_postings:
         ws_jobs.conditional_formatting.add(
-            f"A2:I{max_job_row}",
+            f"A2:K{max_job_row}",
             FormulaRule(
-                formula=["AND(ISNUMBER($D2),$D2>=60)"],
+                formula=["AND(ISNUMBER($F2),$F2>=60)"],
                 fill=ACTIVE_GREEN_FILL,
                 font=ACTIVE_GREEN_FONT,
             ),
         )
     _autofit_columns(ws_jobs)
-    ws_jobs.column_dimensions["G"].width = 48
+    ws_jobs.column_dimensions["I"].width = 48
 
     # --- Sheet 2: Live_MNC_Hiring_Data ---
     ws_data = wb.create_sheet(title="Live_MNC_Hiring_Data")
@@ -145,6 +151,7 @@ def export_to_excel(
         "Gurugram Office Hub",
         "Direct Hiring Link (Gurugram Filtered)",
         "Total Open Roles (Last 2 Days)",
+        "Roles (3 to 5 Days)",
         "Best Resume Match %",
         "Top Matching Analyst Titles",
         "Data Source / API Used",
@@ -163,6 +170,7 @@ def export_to_excel(
                 item.hub,
                 item.careers_url,
                 item.open_roles_48h,
+                item.open_roles_3_5d,
                 best_match,
                 titles_str,
                 item.data_source,
@@ -180,18 +188,19 @@ def export_to_excel(
         link_cell.hyperlink = item.careers_url
         link_cell.font = LINK_FONT
 
-        ws_data.cell(row=row_idx, column=5).alignment = Alignment(horizontal="center", vertical="center")
-        ws_data.cell(row=row_idx, column=6).alignment = Alignment(horizontal="center", vertical="center")
-        ws_data.cell(row=row_idx, column=9).alignment = Alignment(horizontal="center", vertical="center")
+        for center_col in (5, 6, 7, 10):
+            ws_data.cell(row=row_idx, column=center_col).alignment = Alignment(
+                horizontal="center", vertical="center"
+            )
 
     max_row = len(sorted_results) + 1
     ws_data.freeze_panes = "A2"
-    ws_data.auto_filter.ref = f"A1:I{max_row}"
+    ws_data.auto_filter.ref = f"A1:J{max_row}"
     if max_row >= 2:
         ws_data.conditional_formatting.add(
-            f"A2:I{max_row}",
+            f"A2:J{max_row}",
             FormulaRule(
-                formula=["AND(ISNUMBER($E2),$E2>0)"],
+                formula=["OR(AND(ISNUMBER($E2),$E2>0),AND(ISNUMBER($F2),$F2>0))"],
                 fill=ACTIVE_GREEN_FILL,
                 font=ACTIVE_GREEN_FONT,
             ),
@@ -203,11 +212,16 @@ def export_to_excel(
     ws_sum = wb.create_sheet(title="Summary_Metrics")
     total_mncs = len(sorted_results)
     numeric_results = [r for r in sorted_results if isinstance(r.open_roles_48h, int)]
-    active_hiring = [r for r in numeric_results if r.open_roles_48h > 0]
-    total_roles_48h = sum(r.open_roles_48h for r in numeric_results)
+    roles_48h = sum(r.open_roles_48h for r in numeric_results)
+    roles_3_5d = sum(r.open_roles_3_5d for r in numeric_results if isinstance(r.open_roles_3_5d, int))
+    active_5d = [
+        r
+        for r in numeric_results
+        if r.open_roles_48h > 0 or (isinstance(r.open_roles_3_5d, int) and r.open_roles_3_5d > 0)
+    ]
     manual_checks = total_mncs - len(numeric_results)
 
-    ws_sum.append(["Gurugram Junior Data Analyst & Analyst Hiring - Executive Summary", ""])
+    ws_sum.append(["Gurugram Junior Data Analyst Hiring (5-Day Window) - Executive Summary", ""])
     ws_sum.merge_cells("A1:B1")
     ws_sum["A1"].fill = HEADER_FILL
     ws_sum["A1"].font = HEADER_FONT
@@ -218,9 +232,10 @@ def export_to_excel(
         ("Candidate Profile", "Haradev Dagur (Data Analyst / Growth Analyst - Junior Roles Only)"),
         ("Last Checked (IST)", run_timestamp_ist),
         ("Total MNCs Tracked", total_mncs),
-        ("Total Junior Analyst Roles (Last 48 Hours)", total_roles_48h),
-        ("MNCs Actively Hiring Junior Analysts (> 0)", len(active_hiring)),
-        ("MNCs Checked via Live API / Feed", len(numeric_results)),
+        ("Junior Analyst Roles (Last 2 Days / <=48h)", roles_48h),
+        ("Junior Analyst Roles (3 to 5 Days)", roles_3_5d),
+        ("Total Junior Analyst Roles (Last 5 Days)", roles_48h + roles_3_5d),
+        ("MNCs Actively Hiring (Last 5 Days)", len(active_5d)),
         ("MNCs Marked Manual Check Required", manual_checks),
         ("Script Execution Duration (Seconds)", round(duration_seconds, 2)),
     ]
@@ -233,15 +248,16 @@ def export_to_excel(
         ws_sum.cell(row=r, column=2).border = THIN_BORDER
 
     ws_sum.append([])
-
     sector_roles: dict[str, int] = defaultdict(int)
     sector_companies: Counter[str] = Counter()
     for r in sorted_results:
         sector_companies[r.sector] += 1
         if isinstance(r.open_roles_48h, int):
-            sector_roles[r.sector] += r.open_roles_48h
+            sector_roles[r.sector] += r.open_roles_48h + (
+                r.open_roles_3_5d if isinstance(r.open_roles_3_5d, int) else 0
+            )
 
-    ws_sum.append(["Top Hiring Sectors (Junior Analyst Roles - 48h)", "MNCs Tracked", "Open Analyst Roles"])
+    ws_sum.append(["Top Hiring Sectors (Junior Analyst Roles - 5d)", "MNCs Tracked", "Open Analyst Roles"])
     hdr_row = ws_sum.max_row
     for c in range(1, 4):
         cell = ws_sum.cell(row=hdr_row, column=c)
@@ -258,29 +274,8 @@ def export_to_excel(
             ws_sum.cell(row=rr, column=c).font = BODY_FONT
             ws_sum.cell(row=rr, column=c).border = THIN_BORDER
 
-    ws_sum.append([])
-
-    source_counts = Counter(r.data_source for r in sorted_results)
-    ws_sum.append(["Data Source / API Breakdown", "Company Count"])
-    src_hdr = ws_sum.max_row
-    for c in range(1, 3):
-        cell = ws_sum.cell(row=src_hdr, column=c)
-        cell.fill = SUBHEADER_FILL
-        cell.font = SUBHEADER_FONT
-        cell.border = THIN_BORDER
-
-    for src, cnt in source_counts.most_common():
-        ws_sum.append([src, cnt])
-        rr = ws_sum.max_row
-        for c in range(1, 3):
-            ws_sum.cell(row=rr, column=c).font = BODY_FONT
-            ws_sum.cell(row=rr, column=c).border = THIN_BORDER
-
     _autofit_columns(ws_sum, min_width=18, max_width=65)
-
-    _ = pd.DataFrame(
-        [{"company": r.company_name, "roles": r.open_roles_48h} for r in sorted_results]
-    )
+    _ = pd.DataFrame([{"company": r.company_name, "roles": r.open_roles_48h} for r in sorted_results])
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output_path)

@@ -1,6 +1,6 @@
 """
-Async ATS & Job Board Clients for Gurugram MNC Data Analyst & Analyst Tracker.
-Filters strictly for Gurugram/Gurgaon, <= 48 hours, and Data Analyst / Analyst titles,
+Async ATS & Job Board Clients for Gurugram MNC Junior Data Analyst & Analyst Tracker.
+Fetches postings up to 5 days (120 hours) from present, tags exact posting age (Days Ago),
 and scores each job against Haradev Dagur's resume profile.
 """
 
@@ -12,7 +12,7 @@ import os
 import random
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import quote_plus
 
@@ -27,14 +27,7 @@ USER_AGENT = (
 )
 
 GURUGRAM_RE = re.compile(r"\b(gurugram|gurgaon)\b", re.IGNORECASE)
-WORKDAY_48H_VALUES = {
-    "posted today",
-    "posted yesterday",
-    "posted 1 day ago",
-    "posted 2 days ago",
-    "today",
-    "yesterday",
-}
+WORKDAY_DAYS_RE = re.compile(r"posted\s+(\d+)\s+days?\s+ago", re.IGNORECASE)
 
 
 @dataclass
@@ -47,6 +40,8 @@ class AnalystJobPosting:
     match_pct: int
     experience_fit: str
     matched_skills: list[str]
+    days_ago: int
+    posted_window: str
     data_source: str
     last_checked_ist: str
 
@@ -58,6 +53,7 @@ class CompanyQueryResult:
     hub: str
     careers_url: str
     open_roles_48h: int | str  # int or "Manual Check Required"
+    open_roles_3_5d: int | str
     data_source: str
     last_checked_ist: str
     best_match_pct: int | None = None
@@ -93,10 +89,32 @@ def parse_iso_datetime(value: str | None) -> datetime | None:
         return None
 
 
-def is_within_48h(dt: datetime | None, now_utc: datetime) -> bool:
+def compute_days_ago(dt: datetime | None, now_utc: datetime) -> int | None:
     if dt is None:
-        return False
-    return dt >= (now_utc - timedelta(hours=48))
+        return None
+    diff_hours = (now_utc - dt).total_seconds() / 3600.0
+    if diff_hours > 120.0 or diff_hours < -24.0:
+        return None
+    return max(0, min(5, int(max(0.0, diff_hours) // 24.0)))
+
+
+def parse_workday_days_ago(posted_on: str | None) -> int | None:
+    if not posted_on:
+        return None
+    p = posted_on.strip().lower()
+    if "today" in p:
+        return 0
+    if "yesterday" in p:
+        return 1
+    m = WORKDAY_DAYS_RE.search(p)
+    if m:
+        days = int(m.group(1))
+        return days if days <= 5 else None
+    return None
+
+
+def posted_window_label(days_ago: int) -> str:
+    return "Last 2 Days (<=48h)" if days_ago <= 2 else "3 to 5 Days"
 
 
 def _make_posting(
@@ -105,6 +123,7 @@ def _make_posting(
     apply_url: str,
     source: str,
     ist_str: str,
+    days_ago: int,
     description: str = "",
 ) -> AnalystJobPosting:
     match_pct, matched_skills, exp_fit = score_resume_match(title, description)
@@ -117,12 +136,14 @@ def _make_posting(
         match_pct=match_pct,
         experience_fit=exp_fit,
         matched_skills=matched_skills,
+        days_ago=days_ago,
+        posted_window=posted_window_label(days_ago),
         data_source=source,
         last_checked_ist=ist_str,
     )
 
 
-async def fetch_workday_48h(
+async def fetch_workday_5d(
     session: aiohttp.ClientSession,
     company: dict[str, Any],
     now_utc: datetime,
@@ -149,7 +170,7 @@ async def fetch_workday_48h(
     for term in ("Gurugram", "Gurgaon"):
         offset = 0
         limit = 20
-        for _ in range(4):
+        for _ in range(5):
             payload = {
                 "appliedFacets": {},
                 "limit": limit,
@@ -172,11 +193,11 @@ async def fetch_workday_48h(
                 ext_path = job.get("externalPath") or job.get("title", "")
                 if ext_path in seen_paths:
                     continue
-                posted_on = (job.get("postedOn") or "").strip().lower()
+                days_ago = parse_workday_days_ago(job.get("postedOn"))
+                if days_ago is None:
+                    continue
                 loc_text = job.get("locationsText") or ""
                 title = job.get("title") or ""
-                if posted_on not in WORKDAY_48H_VALUES:
-                    continue
                 if not is_analyst_role(title):
                     continue
                 if is_gurugram_text(loc_text) or "location" in loc_text.lower() or not loc_text:
@@ -188,7 +209,7 @@ async def fetch_workday_48h(
                     )
                     postings_out.append(
                         _make_posting(
-                            company, title, apply_url, "Workday CXS JSON API", ist_str
+                            company, title, apply_url, "Workday CXS JSON API", ist_str, days_ago
                         )
                     )
 
@@ -200,7 +221,7 @@ async def fetch_workday_48h(
     return postings_out, "Workday CXS JSON API", ""
 
 
-async def fetch_greenhouse_48h(
+async def fetch_greenhouse_5d(
     session: aiohttp.ClientSession,
     company: dict[str, Any],
     now_utc: datetime,
@@ -222,25 +243,26 @@ async def fetch_greenhouse_48h(
     postings_out: list[AnalystJobPosting] = []
     for job in data.get("jobs") or []:
         title = job.get("title") or ""
-        if not is_analyst_role(title):
+        desc = strip_html(job.get("content"))
+        if not is_analyst_role(title, desc):
             continue
         loc_name = (job.get("location") or {}).get("name", "")
         if not is_gurugram_text(loc_name):
             continue
         dt = parse_iso_datetime(job.get("updated_at") or job.get("first_published"))
-        if is_within_48h(dt, now_utc):
-            desc = strip_html(job.get("content"))
+        days_ago = compute_days_ago(dt, now_utc)
+        if days_ago is not None:
             apply_url = job.get("absolute_url") or company["careers_url"]
             postings_out.append(
                 _make_posting(
-                    company, title, apply_url, "Greenhouse Public API", ist_str, desc
+                    company, title, apply_url, "Greenhouse Public API", ist_str, days_ago, desc
                 )
             )
 
     return postings_out, "Greenhouse Public API", ""
 
 
-async def fetch_smartrecruiters_48h(
+async def fetch_smartrecruiters_5d(
     session: aiohttp.ClientSession,
     company: dict[str, Any],
     now_utc: datetime,
@@ -278,19 +300,20 @@ async def fetch_smartrecruiters_48h(
             if not is_gurugram_text(loc_str):
                 continue
             dt = parse_iso_datetime(job.get("releasedDate"))
-            if is_within_48h(dt, now_utc):
+            days_ago = compute_days_ago(dt, now_utc)
+            if days_ago is not None:
                 seen_ids.add(jid)
                 apply_url = f"https://jobs.smartrecruiters.com/{company_id}/{jid}"
                 postings_out.append(
                     _make_posting(
-                        company, title, apply_url, "SmartRecruiters Public API", ist_str
+                        company, title, apply_url, "SmartRecruiters Public API", ist_str, days_ago
                     )
                 )
 
     return postings_out, "SmartRecruiters Public API", ""
 
 
-async def fetch_lever_48h(
+async def fetch_lever_5d(
     session: aiohttp.ClientSession,
     company: dict[str, Any],
     now_utc: datetime,
@@ -315,7 +338,8 @@ async def fetch_lever_48h(
     postings_out: list[AnalystJobPosting] = []
     for job in jobs:
         title = job.get("text") or ""
-        if not is_analyst_role(title):
+        desc = job.get("descriptionPlain") or ""
+        if not is_analyst_role(title, desc):
             continue
         loc = (job.get("categories") or {}).get("location", "")
         if not is_gurugram_text(loc):
@@ -323,19 +347,19 @@ async def fetch_lever_48h(
         created_ms = job.get("createdAt")
         if created_ms:
             dt = datetime.fromtimestamp(created_ms / 1000.0, tz=timezone.utc)
-            if is_within_48h(dt, now_utc):
-                desc = job.get("descriptionPlain") or ""
+            days_ago = compute_days_ago(dt, now_utc)
+            if days_ago is not None:
                 apply_url = job.get("hostedUrl") or company["careers_url"]
                 postings_out.append(
                     _make_posting(
-                        company, title, apply_url, "Lever Public API", ist_str, desc
+                        company, title, apply_url, "Lever Public API", ist_str, days_ago, desc
                     )
                 )
 
     return postings_out, "Lever Public API", ""
 
 
-async def fetch_eightfold_48h(
+async def fetch_eightfold_5d(
     session: aiohttp.ClientSession,
     company: dict[str, Any],
     now_utc: datetime,
@@ -374,19 +398,20 @@ async def fetch_eightfold_48h(
             ts = pos.get("t_create") or pos.get("posted_ts")
             if ts:
                 dt = datetime.fromtimestamp(int(ts), tz=timezone.utc)
-                if is_within_48h(dt, now_utc):
+                days_ago = compute_days_ago(dt, now_utc)
+                if days_ago is not None:
                     seen_ids.add(pid)
                     apply_url = f"https://{domain}/careers/job/{pid}"
                     postings_out.append(
                         _make_posting(
-                            company, title, apply_url, "Eightfold AI API", ist_str
+                            company, title, apply_url, "Eightfold AI API", ist_str, days_ago
                         )
                     )
 
     return postings_out, "Eightfold AI API", ""
 
 
-async def fetch_serpapi_48h(
+async def fetch_serpapi_5d(
     session: aiohttp.ClientSession,
     company: dict[str, Any],
     ist_str: str,
@@ -400,7 +425,7 @@ async def fetch_serpapi_48h(
         "engine": "google_jobs",
         "q": query,
         "location": "Gurugram, Haryana, India",
-        "chips": "date_posted:3days",
+        "chips": "date_posted:week",
         "api_key": api_key,
     }
     try:
@@ -415,37 +440,65 @@ async def fetch_serpapi_48h(
     comp_lower = company["company_name"].lower().split("(")[0].strip()
     for r in data.get("jobs_results") or []:
         title = r.get("title") or ""
-        if not is_analyst_role(title):
+        desc = r.get("description") or ""
+        if not is_analyst_role(title, desc):
             continue
         comp_name = (r.get("company_name") or "").lower()
         loc = r.get("location") or ""
         posted = ((r.get("detected_extensions") or {}).get("posted_at") or "").lower()
         if comp_lower[:6] in comp_name and (is_gurugram_text(loc) or "india" in loc.lower()):
-            if any(k in posted for k in ("hour", "1 day", "2 day", "today", "yesterday")):
+            days_ago: int | None = None
+            if any(k in posted for k in ("hour", "today")):
+                days_ago = 0
+            elif "yesterday" in posted or "1 day" in posted:
+                days_ago = 1
+            else:
+                m = re.search(r"(\d+)\s+days?", posted)
+                if m and int(m.group(1)) <= 5:
+                    days_ago = int(m.group(1))
+            if days_ago is not None:
                 apply_opts = r.get("apply_options") or []
                 apply_url = (
                     apply_opts[0].get("link")
                     if apply_opts and apply_opts[0].get("link")
                     else r.get("share_link") or company["careers_url"]
                 )
-                desc = r.get("description") or ""
                 postings_out.append(
                     _make_posting(
-                        company, title, apply_url, "SerpApi Google Jobs (48h)", ist_str, desc
+                        company, title, apply_url, "SerpApi Google Jobs (5d)", ist_str, days_ago, desc
                     )
                 )
 
-    return postings_out, "SerpApi Google Jobs (48h)", ""
+    return postings_out, "SerpApi Google Jobs (5d)", ""
 
 
-async def fetch_linkedin_guest_48h(
+def _parse_linkedin_card_days_ago(card_html: str, now_utc: datetime) -> int:
+    time_m = re.search(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})"[^>]*>(.*?)</time>', card_html, flags=re.DOTALL)
+    if time_m:
+        try:
+            posted_date = date.fromisoformat(time_m.group(1))
+            delta = (now_utc.date() - posted_date).days
+            return max(0, min(5, delta))
+        except ValueError:
+            pass
+        text = time_m.group(2).lower()
+        if "hour" in text or "just" in text or "minute" in text:
+            return 0
+        m = re.search(r"(\d+)\s+day", text)
+        if m:
+            return max(0, min(5, int(m.group(1))))
+    return 2
+
+
+async def fetch_linkedin_guest_5d(
     session: aiohttp.ClientSession,
     company: dict[str, Any],
     li_semaphore: asyncio.Semaphore,
+    now_utc: datetime,
     ist_str: str,
 ) -> tuple[list[AnalystJobPosting] | None, str, str]:
     """
-    Queries LinkedIn's public guest jobs endpoint with Analyst keyword + f_TPR=r172800 (48h)
+    Queries LinkedIn's public guest jobs endpoint with Analyst keyword + f_TPR=r432000 (5 days)
     and Gurugram location. Rate-limited via li_semaphore.
     """
     clean_name = re.sub(r"\s*\([^)]*\)", "", company["company_name"]).strip()
@@ -453,7 +506,7 @@ async def fetch_linkedin_guest_48h(
         "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
         f"?keywords={quote_plus(clean_name + ' Analyst')}"
         "&location=Gurugram%2C%20Haryana%2C%20India"
-        "&f_TPR=r172800&start=0"
+        "&f_TPR=r432000&start=0"
     )
     headers = {
         "User-Agent": USER_AGENT,
@@ -474,7 +527,7 @@ async def fetch_linkedin_guest_48h(
     cards = re.findall(r"<li[^>]*>(.*?)</li>", body, flags=re.DOTALL)
     if not cards:
         if "base-search-card" not in body and len(body.strip()) < 200:
-            return [], "LinkedIn Guest API (48h)", ""
+            return [], "LinkedIn Guest API (5d)", ""
 
     comp_tokens = [t.lower() for t in re.split(r"[\s&,/]+", clean_name) if len(t) > 2]
     primary_token = comp_tokens[0] if comp_tokens else clean_name.lower()
@@ -507,13 +560,14 @@ async def fetch_linkedin_guest_48h(
             and job_url not in seen_urls
         ):
             seen_urls.add(job_url)
+            days_ago = _parse_linkedin_card_days_ago(card, now_utc)
             postings_out.append(
                 _make_posting(
-                    company, title, job_url, "LinkedIn Guest API (48h)", ist_str
+                    company, title, job_url, "LinkedIn Guest API (5d)", ist_str, days_ago
                 )
             )
 
-    return postings_out, "LinkedIn Guest API (48h)", ""
+    return postings_out, "LinkedIn Guest API (5d)", ""
 
 
 async def query_company(
@@ -534,27 +588,27 @@ async def query_company(
         err = ""
 
         if ats_type == "workday":
-            postings, source, err = await fetch_workday_48h(session, company, now_utc, ist_str)
+            postings, source, err = await fetch_workday_5d(session, company, now_utc, ist_str)
         elif ats_type == "greenhouse":
-            postings, source, err = await fetch_greenhouse_48h(session, company, now_utc, ist_str)
+            postings, source, err = await fetch_greenhouse_5d(session, company, now_utc, ist_str)
         elif ats_type == "smartrecruiters":
-            postings, source, err = await fetch_smartrecruiters_48h(session, company, now_utc, ist_str)
+            postings, source, err = await fetch_smartrecruiters_5d(session, company, now_utc, ist_str)
         elif ats_type == "lever":
-            postings, source, err = await fetch_lever_48h(session, company, now_utc, ist_str)
+            postings, source, err = await fetch_lever_5d(session, company, now_utc, ist_str)
         elif ats_type == "eightfold":
-            postings, source, err = await fetch_eightfold_48h(session, company, now_utc, ist_str)
+            postings, source, err = await fetch_eightfold_5d(session, company, now_utc, ist_str)
 
         if err:
             errors.append(err)
 
         if postings is None and os.getenv("SERPAPI_KEY"):
-            postings, source, err = await fetch_serpapi_48h(session, company, ist_str)
+            postings, source, err = await fetch_serpapi_5d(session, company, ist_str)
             if err:
                 errors.append(err)
 
     if postings is None and enable_linkedin_fallback:
-        postings, source, err = await fetch_linkedin_guest_48h(
-            session, company, li_semaphore, ist_str
+        postings, source, err = await fetch_linkedin_guest_5d(
+            session, company, li_semaphore, now_utc, ist_str
         )
         if err:
             errors.append(err)
@@ -566,24 +620,28 @@ async def query_company(
             hub=company["hub"],
             careers_url=company["careers_url"],
             open_roles_48h="Manual Check Required",
+            open_roles_3_5d="Manual Check Required",
             data_source="Manual Check Required",
             last_checked_ist=ist_str,
             best_match_pct=None,
             sample_titles=[],
             job_postings=[],
-            error_detail=" | ".join(errors) if errors else "No public 48h API endpoint",
+            error_detail=" | ".join(errors) if errors else "No public 5d API endpoint",
         )
 
-    postings.sort(key=lambda p: (-p.match_pct, p.job_title.lower()))
-    best_match = postings[0].match_pct if postings else None
+    postings.sort(key=lambda p: (p.days_ago, -p.match_pct, p.job_title.lower()))
+    best_match = max((p.match_pct for p in postings), default=None)
     sample_titles = [p.job_title for p in postings[:5]]
+    count_48h = sum(1 for p in postings if p.days_ago <= 2)
+    count_3_5d = sum(1 for p in postings if 3 <= p.days_ago <= 5)
 
     return CompanyQueryResult(
         company_name=company["company_name"],
         sector=company["sector"],
         hub=company["hub"],
         careers_url=company["careers_url"],
-        open_roles_48h=len(postings),
+        open_roles_48h=count_48h,
+        open_roles_3_5d=count_3_5d,
         data_source=source,
         last_checked_ist=ist_str,
         best_match_pct=best_match,
