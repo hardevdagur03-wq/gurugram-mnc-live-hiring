@@ -5,3 +5,4 @@ openpyxl>=3.1.2
 playwright>=1.44.0
 python-dotenv>=1.0.1
 tzdata>=2024.1
+streamlit>=1.36.0
