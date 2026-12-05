@@ -41,6 +41,10 @@ def write_live_readme(
     lines: list[str] = [
         "# Gurugram MNC Junior Data Analyst & Analyst Live Tracker (Last 5 Days)",
         "",
+        "[![Open Live Streamlit Dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://hardevdagur03-wq-gurugram-mnc-live-hiring-streamlit-app-xtaqed.streamlit.app/)",
+        "",
+        "🚀 **Live Interactive Dashboard:** https://hardevdagur03-wq-gurugram-mnc-live-hiring-streamlit-app-xtaqed.streamlit.app/",
+        "",
         "Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analyst** roles "
         "across **128 MNCs** in Gurugram, scored against **Haradev Dagur's Resume**.",
         "",
@@ -94,6 +98,22 @@ def write_live_readme(
         [
             "",
             "</details>",
+            "",
+            "---",
+            "",
+            "## Features & Architecture",
+            "- **128 Gurugram MNCs Covered:** DLF Cyber City, Udyog Vihar, Golf Course Road, Golf Course Extension Road, Sohna Road, Sector 44, Candor TechSpace, and Aerocity / NH-48 Corridor.",
+            "- **Junior Analyst Only:** Filters strictly for Data, Business, Growth, BI, Product, Operations, and Reporting Analyst roles (`Senior` / `Lead` / `Manager` / `3+ yrs` excluded).",
+            "- **Personalized Resume Matching:** Scores every job against `resume_profile.json` (`SQL`, `Python`, `Pandas`, `Power BI`, `DAX`, `Looker Studio`, `Tableau`, `Excel`, `BigQuery`, `ETL`, `GA4`).",
+            "- **5-Day Rolling Window:** Tracks postings from `Today (<=24h)`, `Last 2 Days (<=48h)`, and `3 to 5 Days`.",
+            "- **Automated GitHub Actions:** Updates `Gurugram_MNC_Live_Hiring.xlsx` and `README.md` twice daily (08:00 AM & 08:00 PM IST).",
+            "",
+            "## Run Locally",
+            "```bash",
+            "pip install -r requirements.txt",
+            "python gurugram_mnc_tracker/fetch_gurugram_mnc_jobs.py",
+            "streamlit run streamlit_app.py",
+            "```",
             "",
         ]
     )

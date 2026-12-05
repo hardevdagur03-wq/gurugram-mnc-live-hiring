@@ -1,5 +1,9 @@
 # Gurugram MNC Junior Data Analyst & Analyst Live Tracker (Last 5 Days)
 
+[![Open Live Streamlit Dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://hardevdagur03-wq-gurugram-mnc-live-hiring-streamlit-app-xtaqed.streamlit.app/)
+
+🚀 **Live Interactive Dashboard:** https://hardevdagur03-wq-gurugram-mnc-live-hiring-streamlit-app-xtaqed.streamlit.app/
+
 Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analyst** roles across **128 MNCs** in Gurugram, scored against **Haradev Dagur's Resume**.
 
 > **Last Updated:** `2026-12-05 03:36 IST` | **MNCs Tracked:** `128` | **Last 2 Days (<=48h):** `17` | **3 to 5 Days:** `12` | **Active MNCs:** `9`
@@ -86,7 +90,8 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | PepsiCo | FMCG & Consumer | Golf Course Road | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://www.pepsicojobs.com/main/jobs?location=Gurgaon) |
 | Pfizer | Pharma & Life Sciences | Sohna Road | 0 | 0 | Workday CXS JSON API | [Careers](https://pfizer.wd1.myworkdayjobs.com/PfizerCareers?q=Gurgaon) |
 | Publicis Sapient | IT & Digital Engineering | Udyog Vihar | 0 | 0 | SmartRecruiters Public API | [Careers](https://careers.publicissapient.com/search-jobs?location=Gurgaon) |
-| Rockwell Automation | Engineering & Industrial | Aerocity / NH-48 Corridor | 0 | 0 | Workday CXS JSON API | [Careers](https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation?q=Gurgaon) |
+| Reckitt | FMCG & Consumer | Golf Course Road | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://careers.reckitt.com/search/?q=&locationsearch=Gurgaon) |
+| Rockwell Automation | Engineering & Industrial | Aerocity / NH-48 Corridor | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation?q=Gurgaon) |
 | Salesforce | SaaS & Enterprise Tech | Golf Course Road | 0 | 0 | Workday CXS JSON API | [Careers](https://salesforce.wd12.myworkdayjobs.com/External_Career_Site?q=Gurgaon) |
 | Samsung Electronics | Consumer Electronics | Aerocity / NH-48 Corridor | 0 | 0 | Workday CXS JSON API | [Careers](https://sec.wd3.myworkdayjobs.com/Samsung_Careers?q=Gurgaon) |
 | Sanofi | Pharma & Life Sciences | Sohna Road | 0 | 0 | Workday CXS JSON API | [Careers](https://sanofi.wd3.myworkdayjobs.com/SanofiCareers?q=Gurgaon) |
@@ -95,7 +100,9 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | The Coca-Cola Company | FMCG & Consumer | Golf Course Road | 0 | 0 | Workday CXS JSON API | [Careers](https://coke.wd1.myworkdayjobs.com/coca-cola-careers?q=Gurgaon) |
 | Tripadvisor | Travel Tech | Golf Course Extension Road | 0 | 0 | Greenhouse Public API | [Careers](https://careers.tripadvisor.com/jobs?location=Gurgaon) |
 | Unilever | FMCG & Consumer | Golf Course Road | 0 | 0 | Workday CXS JSON API | [Careers](https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals?q=Gurgaon) |
+| Urban Company | Consumer Tech & Services | Golf Course Extension Road | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://careers.urbancompany.com/) |
 | Visa | BFSI & FinTech | Golf Course Road | 0 | 0 | SmartRecruiters Public API | [Careers](https://corporate.visa.com/en/jobs/?cities=Gurugram) |
+| Wipro | IT & Consulting | Udyog Vihar | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://careers.wipro.com/careers-home/jobs?location=Gurgaon) |
 | WNS Global Services | BPM & Analytics | Udyog Vihar | 0 | 0 | SmartRecruiters Public API | [Careers](https://www.wns.com/careers/search-jobs?location=Gurgaon) |
 | Zscaler | Cloud & Cybersecurity | DLF Cyber City | 0 | 0 | Greenhouse Public API | [Careers](https://www.zscaler.com/careers/search?location=Gurugram) |
 | Airtel (Bharti Airtel) | Telecom & Digital | Udyog Vihar | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://eeji.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions?location=Gurgaon) |
@@ -155,6 +162,7 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | Orange Business | Telecom & Networking | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://orange.jobs/jobs/search?location=Gurgaon) |
 | Panasonic | Consumer Electronics | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.na.panasonic.com/) |
 | PayU | BFSI & FinTech | Golf Course Extension Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://corporate.payu.com/careers/?location=Gurugram) |
+| PepsiCo | FMCG & Consumer | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.pepsicojobs.com/main/jobs?location=Gurgaon) |
 | Policybazaar | InsurTech & FinTech | Golf Course Extension Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.policybazaar.com/careers/) |
 | Rategain | SaaS & Travel Tech | Sector 44 | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://rategain.com/careers/) |
 | Reckitt | FMCG & Consumer | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.reckitt.com/search/?q=&locationsearch=Gurgaon) |
@@ -163,7 +171,6 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | Schneider Electric | Engineering & Energy | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.se.com/ww/en/about-us/careers/job-opportunities/?location=Gurgaon) |
 | Siemens | Engineering & Industrial | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.siemens.com/careers?location=Gurgaon) |
 | Spinny | Consumer Tech & Auto | Golf Course Extension Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.spinny.com/careers/) |
-| Standard Chartered | BFSI & Banking | Candor TechSpace | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.standardchartered.com/search/?q=&locationsearch=Gurgaon) |
 | Tata Consultancy Services (TCS) | IT & Consulting | Udyog Vihar | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://ibegin.tcs.com/iBegin/jobs/search?location=Gurgaon) |
 | Tech Mahindra | IT & Consulting | Udyog Vihar | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.techmahindra.com/job-search?location=Gurgaon) |
 | Technip Energies | Engineering & Energy | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://technipenergies.wd3.myworkdayjobs.com/TechnipEnergies?q=Gurgaon) |
@@ -179,3 +186,19 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | ZS Associates | Analytics & Consulting | Sohna Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.zs.com/careers/all-jobs?location=Gurgaon) |
 
 </details>
+
+---
+
+## Features & Architecture
+- **128 Gurugram MNCs Covered:** DLF Cyber City, Udyog Vihar, Golf Course Road, Golf Course Extension Road, Sohna Road, Sector 44, Candor TechSpace, and Aerocity / NH-48 Corridor.
+- **Junior Analyst Only:** Filters strictly for Data, Business, Growth, BI, Product, Operations, and Reporting Analyst roles (`Senior` / `Lead` / `Manager` / `3+ yrs` excluded).
+- **Personalized Resume Matching:** Scores every job against `resume_profile.json` (`SQL`, `Python`, `Pandas`, `Power BI`, `DAX`, `Looker Studio`, `Tableau`, `Excel`, `BigQuery`, `ETL`, `GA4`).
+- **5-Day Rolling Window:** Tracks postings from `Today (<=24h)`, `Last 2 Days (<=48h)`, and `3 to 5 Days`.
+- **Automated GitHub Actions:** Updates `Gurugram_MNC_Live_Hiring.xlsx` and `README.md` twice daily (08:00 AM & 08:00 PM IST).
+
+## Run Locally
+```bash
+pip install -r requirements.txt
+python gurugram_mnc_tracker/fetch_gurugram_mnc_jobs.py
+streamlit run streamlit_app.py
+```
