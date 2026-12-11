@@ -6,7 +6,7 @@
 
 Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analyst** roles across **128 MNCs** in Gurugram, scored against **Haradev Dagur's Resume**.
 
-> **Last Updated:** `2026-12-10 22:39 IST` | **MNCs Tracked:** `128` | **Last 2 Days (<=48h):** `19` | **3 to 5 Days:** `4` | **Active MNCs:** `5`
+> **Last Updated:** `2026-12-12 00:03 IST` | **MNCs Tracked:** `128` | **Last 2 Days (<=48h):** `20` | **3 to 5 Days:** `4` | **Active MNCs:** `8`
 
 📥 **[Download Full Formatted Excel Workbook (`Gurugram_MNC_Live_Hiring.xlsx`)](./gurugram_mnc_tracker/Gurugram_MNC_Live_Hiring.xlsx)**
 
@@ -16,29 +16,30 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 
 | # | Company | Job Title | Hub | Posted | Resume Match | Apply |
 |---:|---|---|---|---|---:|---|
-| 1 | **Marsh McLennan** | Intern - Digital Visualization and Data Analytics Development | Golf Course Road | Today | **46%** | [Apply ↗](https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Gurugram---DLF-Building/Intern---AI-Research-and-Development-Analyst_R_371543) |
-| 2 | **Accenture** | Order to Cash Operations Analyst | DLF Cyber City | Today | **42%** | [Apply ↗](https://in.linkedin.com/jobs/view/order-to-cash-operations-analyst-at-accenture-in-india-4498352485) |
-| 3 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | Today | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-in-india-4498358444) |
-| 4 | **Accenture** | Record to Report Ops Analyst - Voice | DLF Cyber City | Today | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-voice-at-accenture-in-india-4498368120) |
-| 5 | **JLL (Jones Lang LaSalle)** | Analyst - AML & Sanctions Screening | Golf Course Road | Today | **36%** | [Apply ↗](https://jll.wd1.myworkdayjobs.com/en-US/jllcareers/job/Gurugram-HR/Analyst--Compliance---Risk-Management_REQ540415) |
-| 6 | **JLL (Jones Lang LaSalle)** | Analyst - AML & Sanctions Screening | Golf Course Road | Today | **36%** | [Apply ↗](https://jll.wd1.myworkdayjobs.com/en-US/jllcareers/job/Gurugram-HR/Analyst--Compliance---Risk-Management_REQ540408) |
-| 7 | **Marsh McLennan** | Knowledge Analyst - Finance, Risk & Restructuring - Gurugram | Golf Course Road | Today | **36%** | [Apply ↗](https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Gurugram---Horizon/Knowledge-Analyst---Finance--Risk---Restructuring---Gurugram_R_375673-1) |
-| 8 | **Marsh McLennan** | Oliver Wyman - Research Analyst - Corporate and Institutional Banking - Gurugram | Golf Course Road | Today | **36%** | [Apply ↗](https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Gurugram---Horizon/Oliver-Wyman---Research-Analyst---Corporate-and-Institutional-Banking--Gurugram_R_374587-1) |
-| 9 | **Marsh McLennan** | Oliver Wyman - Research Analyst - Healthcare and Life Science - Gurugram | Golf Course Road | Today | **36%** | [Apply ↗](https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Gurugram---Horizon/Oliver-Wyman---Research-Analyst---Healthcare-and-Life-Science--Gurugram_R_374588-1) |
-| 10 | **Citi** | Machine Learning Analyst-Python and SQL | Candor TechSpace | 1d ago | **60%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Machine-Learning-Analyst-Python-and-SQL_261007175) |
-| 11 | **S&P Global** | Trade & Transaction Reporting Analyst (Regulatory Reporting) | Candor TechSpace | 1d ago | **53%** | [Apply ↗](https://spgi.wd5.myworkdayjobs.com/en-US/SPGI_Careers/job/Gurugram-Haryana/Product-Management-Specialist_330417-2) |
-| 12 | **Citi** | Data Analytics-AI-Python-Assistant Vice President | Candor TechSpace | 1d ago | **52%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Data-Information-Manager-Python-Assistant-Vice-President_261005550) |
-| 13 | **Citi** | Securities & Derivatives Intmd Analyst | Candor TechSpace | 1d ago | **36%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Securities---Derivatives-Intmd-Analyst_261015625) |
-| 14 | **Citi** | Wealth - Model Risk Management Analyst II | Candor TechSpace | 1d ago | **36%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Wealth---Model-Risk-Management-Analyst-II_261013045) |
-| 15 | **Citi** | Wealth - Model Risk Management Intermediate Analyst | Candor TechSpace | 1d ago | **36%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Wealth---Model-Risk-Management-Intermediate-Analyst-_261013043) |
-| 16 | **Citi** | Wealth Lending Data Governance Intermediate Analyst | Candor TechSpace | 1d ago | **36%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Wealth-Lending-Data-Governance-Intermediate-Analyst_261013193) |
-| 17 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | 2d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-services-pvt-ltd-4499048429) |
-| 18 | **JLL (Jones Lang LaSalle)** | Analyst - Sustainable Operations | Golf Course Road | 2d ago | **36%** | [Apply ↗](https://jll.wd1.myworkdayjobs.com/en-US/jllcareers/job/Gurugram-HR/Analyst---Sustainable-Operations_REQ552282) |
-| 19 | **JLL (Jones Lang LaSalle)** | Analyst, Sustainable Operations (Utility Bills) | Golf Course Road | 2d ago | **36%** | [Apply ↗](https://jll.wd1.myworkdayjobs.com/en-US/jllcareers/job/Gurugram-HR/Sustainability-Analyst--Sustainable-Operations_REQ545426) |
-| 20 | **Citi** | Data Analyst - SAS and SQL | Candor TechSpace | 3d ago | **66%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Data-Analyst---SAS-and-SQL_261001965-1) |
-| 21 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | 3d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-in-india-4499226084) |
-| 22 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | 5d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-services-pvt-ltd-4497767444) |
-| 23 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | 5d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-services-pvt-ltd-4497768447) |
+| 1 | **Gartner** | Assoc Svcs Business Analyst- Content Review | DLF Cyber City | Today | **46%** | [Apply ↗](https://in.linkedin.com/jobs/view/assoc-svcs-business-analyst-content-review-at-gartner-4492524258) |
+| 2 | **Accenture** | Order to Cash Operations Analyst - Voice | DLF Cyber City | Today | **42%** | [Apply ↗](https://in.linkedin.com/jobs/view/order-to-cash-operations-analyst-voice-at-accenture-services-pvt-ltd-4500120570) |
+| 3 | **Citi** | Wealth Lending - Data Analytics and Governance - Assistant Vice President | Candor TechSpace | Today | **40%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Wealth-Lending---Data-Governance---Assistant-Vice-President_261013182) |
+| 4 | **Citi** | Wealth Lending Data Analytics and Governance Intermediate Analyst | Candor TechSpace | Today | **40%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Wealth-Lending-Data-Governance-Intermediate-Analyst_261013193) |
+| 5 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | Today | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-in-india-4501313111) |
+| 6 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | Today | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-services-pvt-ltd-4500120581) |
+| 7 | **Accenture** | Order to Cash Operations Analyst | DLF Cyber City | 1d ago | **42%** | [Apply ↗](https://in.linkedin.com/jobs/view/order-to-cash-operations-analyst-at-accenture-in-india-4498352485) |
+| 8 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | 1d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-in-india-4498358444) |
+| 9 | **Accenture** | Record to Report Ops Analyst - Voice | DLF Cyber City | 1d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-voice-at-accenture-in-india-4498368120) |
+| 10 | **JLL (Jones Lang LaSalle)** | Analyst - AML & Sanctions Screening | Golf Course Road | 1d ago | **36%** | [Apply ↗](https://jll.wd1.myworkdayjobs.com/en-US/jllcareers/job/Gurugram-HR/Analyst--Compliance---Risk-Management_REQ540415) |
+| 11 | **JLL (Jones Lang LaSalle)** | Analyst - AML & Sanctions Screening | Golf Course Road | 1d ago | **36%** | [Apply ↗](https://jll.wd1.myworkdayjobs.com/en-US/jllcareers/job/Gurugram-HR/Analyst--Compliance---Risk-Management_REQ540408) |
+| 12 | **Marsh McLennan** | Knowledge Analyst - Finance, Risk & Restructuring - Gurugram | Golf Course Road | 1d ago | **36%** | [Apply ↗](https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Gurugram---Horizon/Knowledge-Analyst---Finance--Risk---Restructuring---Gurugram_R_375673-1) |
+| 13 | **Marsh McLennan** | Oliver Wyman - Research Analyst - Corporate and Institutional Banking - Gurugram | Golf Course Road | 1d ago | **36%** | [Apply ↗](https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Gurugram---Horizon/Oliver-Wyman---Research-Analyst---Corporate-and-Institutional-Banking--Gurugram_R_374587-1) |
+| 14 | **Marsh McLennan** | Oliver Wyman - Research Analyst - Healthcare and Life Science - Gurugram | Golf Course Road | 1d ago | **36%** | [Apply ↗](https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Gurugram---Horizon/Oliver-Wyman---Research-Analyst---Healthcare-and-Life-Science--Gurugram_R_374588-1) |
+| 15 | **McKinsey & Company** | Finance Analyst - Tax | DLF Cyber City | 1d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/finance-analyst-tax-at-mckinsey-company-4492079176) |
+| 16 | **S&P Global** | Trade & Transaction Reporting Analyst (Regulatory Reporting) | Candor TechSpace | 2d ago | **53%** | [Apply ↗](https://spgi.wd5.myworkdayjobs.com/en-US/SPGI_Careers/job/Gurugram-Haryana/Product-Management-Specialist_330417-2) |
+| 17 | **Citi** | Data Analytics-AI-Python-Assistant Vice President | Candor TechSpace | 2d ago | **52%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Data-Information-Manager-Python-Assistant-Vice-President_261005550) |
+| 18 | **Citi** | Securities & Derivatives Intmd Analyst | Candor TechSpace | 2d ago | **36%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Securities---Derivatives-Intmd-Analyst_261015625) |
+| 19 | **Citi** | Wealth - Model Risk Management Analyst II | Candor TechSpace | 2d ago | **36%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Wealth---Model-Risk-Management-Analyst-II_261013045) |
+| 20 | **Citi** | Wealth - Model Risk Management Intermediate Analyst | Candor TechSpace | 2d ago | **36%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Wealth---Model-Risk-Management-Intermediate-Analyst-_261013043) |
+| 21 | **Orange Business** | IT Business Analyst and SCRUM Master | DLF Cyber City | 3d ago | **46%** | [Apply ↗](https://in.linkedin.com/jobs/view/it-business-analyst-and-scrum-master-at-orange-business-4498682444) |
+| 22 | **JLL (Jones Lang LaSalle)** | Analyst - Sustainable Operations | Golf Course Road | 3d ago | **36%** | [Apply ↗](https://jll.wd1.myworkdayjobs.com/en-US/jllcareers/job/Gurugram-HR/Analyst---Sustainable-Operations_REQ552282) |
+| 23 | **Citi** | Data Analyst - SAS and SQL | Candor TechSpace | 4d ago | **66%** | [Apply ↗](https://citi.wd5.myworkdayjobs.com/en-US/2/job/Gurugram-Haryana-India/Data-Analyst---SAS-and-SQL_261001965-1) |
+| 24 | **Accenture** | Record to Report Ops Analyst | DLF Cyber City | 4d ago | **36%** | [Apply ↗](https://in.linkedin.com/jobs/view/record-to-report-ops-analyst-at-accenture-in-india-4499226084) |
 
 ---
 
@@ -47,23 +48,24 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 
 | Company | Sector | Hub | Last 2d | 3-5d | Source | Direct Link |
 |---|---|---|---:|---:|---|---|
-| Accenture | IT & Consulting | DLF Cyber City | 4 | 3 | LinkedIn Guest API (5d) | [Careers](https://www.accenture.com/in-en/careers/jobsearch?jk=&sb=1&vw=0&is_rj=0&pg=1&ct=Gurgaon) |
+| Accenture | IT & Consulting | DLF Cyber City | 6 | 1 | LinkedIn Guest API (5d) | [Careers](https://www.accenture.com/in-en/careers/jobsearch?jk=&sb=1&vw=0&is_rj=0&pg=1&ct=Gurgaon) |
 | Citi | BFSI & Banking | Candor TechSpace | 6 | 1 | Workday CXS JSON API | [Careers](https://citi.wd5.myworkdayjobs.com/2?q=Gurgaon) |
-| JLL (Jones Lang LaSalle) | Real Estate Services | Golf Course Road | 4 | 0 | Workday CXS JSON API | [Careers](https://jll.wd1.myworkdayjobs.com/jllcareers?q=Gurgaon) |
-| Marsh McLennan | Insurance & Risk | Golf Course Road | 4 | 0 | Workday CXS JSON API | [Careers](https://mmc.wd1.myworkdayjobs.com/MMC?q=Gurgaon) |
+| JLL (Jones Lang LaSalle) | Real Estate Services | Golf Course Road | 2 | 1 | Workday CXS JSON API | [Careers](https://jll.wd1.myworkdayjobs.com/jllcareers?q=Gurgaon) |
+| Marsh McLennan | Insurance & Risk | Golf Course Road | 3 | 0 | Workday CXS JSON API | [Careers](https://mmc.wd1.myworkdayjobs.com/MMC?q=Gurgaon) |
+| Gartner | Research & Advisory | DLF Cyber City | 1 | 0 | LinkedIn Guest API (5d) | [Careers](https://jobs.gartner.com/jobs/?search=&location=Gurgaon) |
+| McKinsey & Company | Management Consulting | DLF Cyber City | 1 | 0 | LinkedIn Guest API (5d) | [Careers](https://www.mckinsey.com/careers/search-jobs?cities=Gurugram) |
+| Orange Business | Telecom & Networking | DLF Cyber City | 0 | 1 | LinkedIn Guest API (5d) | [Careers](https://orange.jobs/jobs/search?location=Gurgaon) |
 | S&P Global | BFSI & Analytics | Candor TechSpace | 1 | 0 | Workday CXS JSON API | [Careers](https://spgi.wd5.myworkdayjobs.com/SPGI_Careers?q=Gurgaon) |
 | Abbott | Pharma & Life Sciences | Sohna Road | 0 | 0 | Workday CXS JSON API | [Careers](https://abbott.wd5.myworkdayjobs.com/abbottcareers?q=Gurgaon) |
 | Adobe | SaaS & Enterprise Tech | Golf Course Road | 0 | 0 | Workday CXS JSON API | [Careers](https://adobe.wd5.myworkdayjobs.com/external_experienced?q=Gurgaon) |
 | Airbnb | Consumer Tech & Travel | Golf Course Extension Road | 0 | 0 | Greenhouse Public API | [Careers](https://careers.airbnb.com/positions/?location=Gurgaon) |
 | Airbus | Aerospace & Defense | Aerocity / NH-48 Corridor | 0 | 0 | Workday CXS JSON API | [Careers](https://ag.wd3.myworkdayjobs.com/Airbus?q=Gurgaon) |
-| Alvarez & Marsal | Management Consulting | DLF Cyber City | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://www.alvarezandmarsal.com/careers?location=Gurugram) |
 | AstraZeneca | Pharma & Life Sciences | Sohna Road | 0 | 0 | Workday CXS JSON API | [Careers](https://astrazeneca.wd3.myworkdayjobs.com/Careers?q=Gurgaon) |
+| Bain & Company | Management Consulting | DLF Cyber City | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://www.bain.com/careers/find-a-role/?locations=Gurgaon) |
 | BlackRock | BFSI & Asset Management | Golf Course Road | 0 | 0 | Workday CXS JSON API | [Careers](https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional?q=Gurgaon) |
-| Booking.com | Travel Tech | DLF Cyber City | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://jobs.booking.com/booking/jobs?location=Gurugram) |
 | Bosch | Engineering & Automotive | Udyog Vihar | 0 | 0 | SmartRecruiters Public API | [Careers](https://jobs.smartrecruiters.com/BoschGroup?location=Gurugram) |
 | Cloudflare | Cloud & Cybersecurity | DLF Cyber City | 0 | 0 | Greenhouse Public API | [Careers](https://www.cloudflare.com/careers/jobs/?location=Gurugram) |
 | Datadog | SaaS & Observability | Golf Course Road | 0 | 0 | Greenhouse Public API | [Careers](https://careers.datadoghq.com/all-jobs/?location=Gurugram) |
-| Deloitte | IT & Consulting | DLF Cyber City | 0 | 0 | LinkedIn Guest API (5d) | [Careers](https://jobsindia.deloitte.com/search/?q=&locationsearch=Gurugram) |
 | Diageo | FMCG & Consumer | Golf Course Road | 0 | 0 | Workday CXS JSON API | [Careers](https://diageo.wd3.myworkdayjobs.com/Diageo_Careers?q=Gurgaon) |
 | DXC Technology | IT & Consulting | Udyog Vihar | 0 | 0 | Workday CXS JSON API | [Careers](https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs?q=Gurgaon) |
 | Expedia Group | Travel Tech | DLF Cyber City | 0 | 0 | Workday CXS JSON API | [Careers](https://careers.expediagroup.com/jobs/?location=Gurgaon) |
@@ -94,15 +96,16 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | WNS Global Services | BPM & Analytics | Udyog Vihar | 0 | 0 | SmartRecruiters Public API | [Careers](https://www.wns.com/careers/search-jobs?location=Gurgaon) |
 | Zscaler | Cloud & Cybersecurity | DLF Cyber City | 0 | 0 | Greenhouse Public API | [Careers](https://www.zscaler.com/careers/search?location=Gurugram) |
 | Airtel (Bharti Airtel) | Telecom & Digital | Udyog Vihar | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://eeji.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions?location=Gurgaon) |
+| Alvarez & Marsal | Management Consulting | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.alvarezandmarsal.com/careers?location=Gurugram) |
 | Amazon | Big Tech & Cloud | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.amazon.jobs/en/locations/gurgaon-india) |
 | American Express | BFSI & FinTech | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://aexp.eightfold.ai/careers?location=Gurugram%2C%20Haryana%2C%20India) |
 | Aon | Insurance & Risk | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://aon.wd1.myworkdayjobs.com/aon_external?q=Gurgaon) |
 | AXA XL | Insurance & Risk | Candor TechSpace | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://axaxl.wd3.myworkdayjobs.com/AXAXLCareers?q=Gurgaon) |
-| Bain & Company | Management Consulting | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.bain.com/careers/find-a-role/?locations=Gurgaon) |
 | Bank of America | BFSI & Banking | Candor TechSpace | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.bankofamerica.com/en-us/job-search?ref=search&location=Gurgaon) |
 | Barclays | BFSI & Banking | Candor TechSpace | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://search.jobs.barclays/search-jobs/Gurgaon) |
 | Bechtel | Engineering & Construction | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.bechtel.com/search/?q=&locationsearch=Gurgaon) |
 | Boeing | Aerospace & Defense | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.boeing.com/search-jobs/Gurgaon) |
+| Booking.com | Travel Tech | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.booking.com/booking/jobs?location=Gurugram) |
 | Boston Consulting Group (BCG) | Management Consulting | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.bcg.com/global/en/search-results?keywords=&location=Gurgaon) |
 | Capgemini | IT & Consulting | Udyog Vihar | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.capgemini.com/in-en/careers/join-capgemini/job-search/?location=Gurgaon) |
 | Cars24 | Consumer Tech & Auto | Golf Course Extension Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.cars24.com/careers/) |
@@ -112,6 +115,7 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | Concentrix | BPM & CX | Udyog Vihar | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.concentrix.com/global/en/search-results?keywords=&location=Gurgaon) |
 | Cushman & Wakefield | Real Estate Services | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://cushmanwakefield.wd1.myworkdayjobs.com/External_Careers?q=Gurgaon) |
 | Dell Technologies | Enterprise Hardware & Cloud | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.dell.com/search-jobs/Gurgaon) |
+| Deloitte | IT & Consulting | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobsindia.deloitte.com/search/?q=&locationsearch=Gurugram) |
 | Dun & Bradstreet | Analytics & Data | Candor TechSpace | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://dnb.wd1.myworkdayjobs.com/Careers?q=Gurgaon) |
 | EPAM Systems | IT & Digital Engineering | Sector 44 | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.epam.com/careers/job-listings?country=India&city=Gurugram) |
 | Ericsson | Telecom & Networking | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.ericsson.com/careers?location=Gurgaon) |
@@ -119,7 +123,6 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | EY (Ernst & Young) | IT & Consulting | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.ey.com/ey/search/?createNewAlert=false&q=&locationsearch=Gurugram) |
 | Fidelity International | BFSI & Asset Management | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://fidelityinternational.wd3.myworkdayjobs.com/Fidelity_International_Careers?q=Gurgaon) |
 | Fluor Corporation | Engineering & Construction | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.fluor.com/careers/job-search?location=Gurgaon) |
-| Gartner | Research & Advisory | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.gartner.com/jobs/?search=&location=Gurgaon) |
 | Genpact | BPM & Analytics | Udyog Vihar | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://genpact.taleo.net/careersection/splayer/jobsearch.ftl?lang=en&location=Gurgaon) |
 | Globant | IT & Digital Engineering | Sector 44 | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://career.globant.com/?location=Gurgaon) |
 | Google | Big Tech & Cloud | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.google.com/about/careers/applications/jobs/results/?location=Gurugram%2C%20Haryana%2C%20India) |
@@ -137,7 +140,6 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | LG Electronics | Consumer Electronics | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.lg.com/in/about-lg/careers) |
 | MakeMyTrip | Travel Tech | Golf Course Extension Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.makemytrip.com/jobs?location=Gurugram) |
 | McDermott | Engineering & Energy | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.mcdermott.com/search/?q=&locationsearch=Gurgaon) |
-| McKinsey & Company | Management Consulting | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.mckinsey.com/careers/search-jobs?cities=Gurugram) |
 | Mercer | HR & Consulting | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://mmc.wd1.myworkdayjobs.com/Mercer?q=Gurgaon) |
 | MetLife | Insurance & Risk | Candor TechSpace | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://metlifecareers.com/search/?q=&locationsearch=Gurgaon) |
 | Microsoft | Big Tech & Cloud | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://jobs.careers.microsoft.com/global/en/search?lc=Gurgaon%2C%20Haryana%2C%20India) |
@@ -150,7 +152,6 @@ Personalized autonomous tracker for **Junior / Early-Career Data Analyst & Analy
 | Oliver Wyman | Management Consulting | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://mmc.wd1.myworkdayjobs.com/oliverwyman?q=Gurugram) |
 | Optum (UnitedHealth Group) | Healthcare & HealthTech | Sohna Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.unitedhealthgroup.com/job-search-results/?location=Gurgaon) |
 | Oracle | SaaS & Enterprise Tech | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/requisitions?location=Gurgaon) |
-| Orange Business | Telecom & Networking | DLF Cyber City | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://orange.jobs/jobs/search?location=Gurgaon) |
 | Panasonic | Consumer Electronics | Aerocity / NH-48 Corridor | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://careers.na.panasonic.com/) |
 | PayU | BFSI & FinTech | Golf Course Extension Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://corporate.payu.com/careers/?location=Gurugram) |
 | PepsiCo | FMCG & Consumer | Golf Course Road | Manual Check Required | Manual Check Required | Manual Check Required | [Careers](https://www.pepsicojobs.com/main/jobs?location=Gurgaon) |
